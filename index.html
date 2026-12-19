@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Velora – Craft &amp; Reserve Beverages Philippines</title>
+  <meta name="description" content="Velora: shop Filipino-made and international alcoholic and non-alcoholic drinks, priced in Philippine pesos.">
+  <link rel="icon" type="image/png" href="Velora Logo.jpeg">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('velora_theme');
+        root.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : 'dark');
+      } catch (e) {
+        root.setAttribute('data-theme', 'dark');
+      }
+      try {
+        if (sessionStorage.getItem('velora_ribbon') === '0') root.classList.add('no-ribbon');
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to beverage catalog</a>
+
+  <header class="site-header">
+    <div class="promo-ribbon" id="promo-ribbon">
+      <span>Free standard delivery nationwide on orders <strong id="ribbon-free" class="tabular">₱3,000.00+</strong> · Use code <strong>VELORA10</strong> for 10% off</span>
+      <button type="button" class="ribbon-close" data-a="ribbon" aria-label="Dismiss announcement">×</button>
+    </div>
+    <div class="container header-inner">
+      <a href="#/" class="brand-link" aria-label="Velora home">
+        <img src="Velora TP.png" alt="Velora" class="brand-logo" width="108" height="40">
+      </a>
+
+      <nav class="header-actions" aria-label="Store navigation">
+        <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle-btn" data-a="theme" aria-label="Switch color theme" aria-pressed="true">Light Mode</button>
+        <span id="auth" class="auth"></span>
+        <a href="#/cart" class="btn btn-primary btn-sm" id="cart-nav-btn" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span class="count cart-badge tabular" id="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="hero" aria-labelledby="hero-heading" hidden>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Philippines Curated Beverage House</span>
+        <h1 id="hero-heading">From Everyday Craft Sips to Rare Reserve Pours</h1>
+        <p>
+          Discover Filipino-made favourites and international icons, from Benguet coffee and calamansi to Don Papa rum and Moët champagne, priced in Philippine pesos (₱) with live stock.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary" data-a="tier" data-tier="budget">Shop Budget Picks · Under ₱500</button>
+          <button type="button" class="btn btn-secondary" data-a="tier" data-tier="luxury">Explore Luxury Reserves · ₱3,000+</button>
+        </div>
+      </div>
+
+      <aside class="hero-emblem-card" aria-label="Velora drinks showcase">
+        <img id="hero-photo" class="hero-photo" alt="A selection of Velora beverages: Filipino rum, beer, coffee, juices, champagne and wine" width="640" height="480" referrerpolicy="no-referrer">
+        <div class="hero-highlights tabular">
+          <div>
+            <strong id="hero-range">₱37.65 – ₱3,490</strong>
+            <span>Budget to Collector</span>
+          </div>
+          <div>
+            <strong>12% VAT</strong>
+            <span>Makati Pickup Ready</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Velora</strong> · Legazpi Village, Makati City, Metro Manila 1229, Philippines</div>
+      <div>Must be 18+ for alcoholic beverages in the Philippines. Prices in Philippine Pesos (₱ PHP), VAT inclusive.</div>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
