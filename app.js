@@ -105,17 +105,23 @@ const Rules = (() => {
    ====================================================================== */
 
 const Api = (() => {
-  const KEY = 'velora_db_v1', SES = 'velora_session', CAT_VER = 3;   // bump CAT_VER whenever the seed catalog changes
+  const KEY = 'velora_db_v1', SES = 'velora_session', CAT_VER = 9;  
   const NA = 'Non-Alcoholic', AL = 'Alcoholic', PH = 'Filipino-made', INT = 'International';
   const wait = (ms = 300) => new Promise(r => setTimeout(r, ms));
   const fail = (msg, code = 'ERR') => Object.assign(new Error(msg), { code });
 
   const seed = () => {
     let n = 0;
-    const P = (name, cat, sub, origin, desc, color, vs, img) => ({
-      id: 'p' + (++n), name, cat, sub, origin, desc, color, img, added: n,
-      variants: vs.map((v, i) => ({ id: 'v' + (i + 1), label: v[0], price: Math.round(v[1] * 100), stock: v[2], sku: 'VEL-' + String(n).padStart(3, '0') + '-' + (i + 1) }))
-    });
+    const P = (name, cat, sub, origin, desc, color, vs, img, zoom = 1) => ({
+    id: 'p' + (++n), name, cat, sub, origin, desc, color, img, zoom, added: n,
+    variants: vs.map((v, i) => ({
+    id: 'v' + (i + 1),
+    label: v[0],
+    price: Math.round(v[1] * 100),
+    stock: v[2],
+    sku: 'VEL-' + String(n).padStart(3, '0') + '-' + (i + 1)
+  }))
+});
     return [
       /* ---- Non-alcoholic ---- */
       P(
@@ -125,34 +131,34 @@ const Api = (() => {
         'https://www.boscoffee.com/cdn/shop/products/Beans-Atok_1.jpg?v=1665382837'
       ),
       P(
-        'Gulf Coast Barako Coffee', NA, 'Coffee & Tea', PH,
+        'Gulf Coast Barako Coffee', NA, 'Coffee & Tea', PH, 
         'Barako (Liberica) coffee from Gulf Coast, a Davao maker. Medium-to-dark roast with notes of jackfruit and wine.',
-        '#3d2a1a', [['200 g', 285, 30]],
-        'https://s3.ap-southeast-1.amazonaws.com/control-center.builtamart.com/public/products/7239-003-07-2025-140300-182.jpg?rand=0.12105743599830765'
+        '#3d2a1a', [['250 g', 308, 30]],
+        'https://control-center.builtamart.com/public-generated/products/7236-0-sd.jpg'
       ),
       P(
         'Mindoren-C Calamansi Concentrate', NA, 'Juices', PH,
         '100% natural calamansi extract with ginger and honey. Dilute with water or tea, hot or cold.',
         '#9bb23a', [['500 mL', 120, 40]],
-        'https://img.lazcdn.com/g/ff/kf/S91da813ea2a34276a991dd98ffedb3ccM.jpg_720x720q80.jpg'
+        'https://ph-test-11.slatic.net/p/5d016d7ef7991a057a3c078790091799.jpg'  
       ),
       P(
         'Philippine Brand Mango Juice Nectar', NA, 'Juices', PH,
         'Ready-to-drink mango nectar from Philippine Brand, not made from concentrate. Thick and full-flavoured.',
         '#e8a21c', [['250 mL', 37.65, 60]],
-        'https://tradewindsorientalshop.co.uk/cdn/shop/files/PhilippineBrandMangoNectarJuice-250ml_700x700.png?v=1717155953'
+        'https://shoplilimart.com/cdn/shop/files/philippine-brand-mango-juice-nectar-250ml-transparent.webp?v=1774844509&width=720'
       ),
       P(
         'Vita Coco Pure Coconut Water', NA, 'Juices', INT,
         'Pure coconut water with natural electrolytes and potassium. Naturally hydrating, great after a workout.',
         '#7fb9a3', [['1 L', 119.2, 40], ['3 x 1 L', 334.95, 12]],
-        'https://i5.walmartimages.com/seo/Vita-Coco-Coconut-Water-Pure-1-Liter-Tetra-Pack-Box-Natural_64ea269e-259a-44e4-8a82-1d93b12e761f.9f39c0dc6e36d2e607eb3810c11875a3.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF'
+        'https://www.totalwine.com/dynamic/x1000,sq/images/143844100/143844100-1-fr.png'
       ),
       P(
         'S.Pellegrino Sparkling Natural Mineral Water', NA, 'Water & Soda', INT,
         'Italian sparkling natural mineral water from San Pellegrino Terme, in the classic glass bottle. No calories or sugar.',
         '#2f7a5a', [['750 mL', 175, 36]],
-        'https://i5.walmartimages.com/seo/San-Pellegrino-Sparkling-Natural-Mineral-Water-25-3-fl-oz_add1593a-68de-45ce-af9c-4183e1669590.48fa0cddab44bbb8195b90b9acaf9bb4.jpeg'
+        'https://cdn.shopify.com/s/files/1/0681/3348/6842/files/029458__55951.1663021617.1280.1280.jpg?v=1744087562'
       ),
       P(
         'Ippodo Tea Ummon Matcha', NA, 'Coffee & Tea', INT,
@@ -164,62 +170,63 @@ const Api = (() => {
         'Fever-Tree Premium Ginger Beer', NA, 'Water & Soda', INT,
         'Non-alcoholic ginger beer brewed with three gingers from the Ivory Coast, Nigeria and Cochin, India. Great alone or as a mixer.',
         '#c58a2b', [['4 x 200 mL', 399, 20]],
-        'https://i5.walmartimages.com/seo/Fever-Tree-Premium-Ginger-Beer-4-Pack-200-ML-Glass-Bottles-0-ABV_74c5c7c0-9394-4220-b6e4-f93e7084ae17.205d6f2326463ee6a545794141a83c35.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF'
+        'https://boozeshop.ph/cdn/shop/files/fever_tree_ginger_beer_4pack.jpg?v=1791276655'
       ),
       /* ---- Alcoholic ---- */
       P(
         'Don Papa Small Batch Rum', AL, 'Rum', PH,
         'Philippine rum from Negros, aged in ex-bourbon American oak and blended with Mount Kanlaon spring water. 40% ABV.',
         '#7a2e1b', [['700 mL', 1499, 11]],
-        'https://eu.flaviar.com/cdn/shop/files/Don-Papa-Small-Batch-Rum-shadow_d19b6a44-19ce-4ea6-8d76-8599e1328be2.png?v=1757012453'
+        'https://clink.ph/cdn/shop/products/WEB-don-papa-rum-7yo_800x.png?v=1750646529'
       ),
       P(
         'Tanduay Asian Rum Gold', AL, 'Rum', PH,
         'Gold rum aged up to 7 years in ex-bourbon barrels, with honey, toasted oak, almond and vanilla. 40% ABV.',
         '#b5651d', [['750 mL', 999, 0]],
-        'https://manila-wine.com/media/catalog/product/cache/ab779e9c28832bdb1d1b6d48074ac569/t/a/tanduay_2.jpg'
+        'https://www.totalwine.com/dynamic/x1000,sq/images/135094750/135094750-1-fr.png'
       ),
       P(
         'San Miguel Pale Pilsen Beer', AL, 'Beer', PH,
         'The classic Philippine pale pilsen in 330 mL cans, sold as a 6-pack. 5% ABV.',
         '#d9a521', [['6 x 330 mL cans', 399, 48]],
-        'https://img.lazcdn.com/g/p/f90d257247ac70584b423d9976a4e90e.jpg_720x720q80.jpg'
+        'https://shotify.ph/products/1eae8eef7dbf.png'
       ),
       P(
         'Lakan Silver Lambanog', AL, 'Spirits', PH,
         'Extra-premium lambanog (coconut-sap spirit) from Philippine Craft Distillers, distilled in Lipa, Batangas. 40% ABV.',
         '#c9d6d9', [['750 mL', 3490, 2]],
-        'https://manila-wine.com/media/catalog/product/cache/ab779e9c28832bdb1d1b6d48074ac569/l/a/lakan-silver.jpg'
+        'https://ralphs.com.ph/cdn/shop/files/LAKANEXTRAPREMIUMLAMBANOG_1.png?v=1744368460&width=480'
       ),
       P(
-        'Emperador Brandy Original', AL, 'Brandy', PH,
-        'The Filipino brandy, blended with the solera system of aging.',
-        '#8c4a14', [['750 mL', 151.7, 35]],
-        'https://minuman.com/cdn/shop/products/EMPERADOR-BRANDY_600x.jpg?v=1627175243'
-      ),
+      'Emperador Brandy Original', AL, 'Brandy', PH,
+      'The Filipino brandy, blended with the solera system of aging.',
+      '#8c4a14', [['750 mL', 151.7, 35]],
+      'https://s3.ap-south-1.amazonaws.com/catalog-india.citydrinks.com/offers/9162721e-4803-41f7-8352-f502a652dad6.webp',
+      1.45
+),
       P(
         'Heineken Original Lager Beer', AL, 'Beer', INT,
         'Dutch lager brewed with all-natural ingredients over 28 days. Sold as a 6-pack of bottles. 5% ABV.',
         '#1f7a3d', [['6 x 330 mL bottles', 569, 30]],
-        'https://img.lazcdn.com/g/p/61acd0df4b9b3d686991b64b8b037475.png_720x720q80.png'
+        'https://www.easybiza.com/cdn/shop/files/easybiza-heineken-bottles-6-pack.webp?v=1779632819&width=1946'
       ),
       P(
         'Jameson Irish Whiskey', AL, 'Whiskey', INT,
         'Triple-distilled Irish whiskey with spicy, nutty and vanilla notes and hints of sweet sherry. 40% ABV.',
         '#a8751f', [['700 mL', 1189, 6]],
-        'https://manila-wine.com/media/catalog/product/cache/ab779e9c28832bdb1d1b6d48074ac569/j/a/jameson-700ml-1.jpg'
+        'https://www.totalwine.com/dynamic/x1000,sq/images/2812750/2812750-1-fr.png'
       ),
       P(
         'Moët & Chandon Impérial Brut', AL, 'Wine & Champagne', INT,
         'Iconic champagne blending Pinot Noir, Chardonnay and Pinot Meunier, with bright fruitiness and elegant maturity. 12% ABV.',
         '#d8c26a', [['750 mL', 3375, 3]],
-        'https://manila-wine.com/media/catalog/product/cache/ab779e9c28832bdb1d1b6d48074ac569/m/o/mo_t_chandon_-_brut_imp_rial_-_750ml.jpg'
+        'https://www.totalwine.com/dynamic/x1000,sq/images/449750/449750-1-fr.png'
       ),
       P(
         'Casillero del Diablo Reserva Cabernet Sauvignon', AL, 'Wine & Champagne', INT,
         'Chilean Cabernet Sauvignon with cherry and blackcurrant notes and a touch of vanilla. 13.5% ABV.',
         '#5a1327', [['750 mL', 999, 22]],
-        'https://manila-wine.com/media/catalog/product/cache/ab779e9c28832bdb1d1b6d48074ac569/c/a/casillero_del_diablo_-_cabernet_sauvignon_reserva.jpg'
+        'https://ralphs.com.ph/cdn/shop/products/cdd_reserva_cs.png?v=1636367861&width=480'
       )
     ];
   };
@@ -345,18 +352,126 @@ const Api = (() => {
   const FMAP = { 'tier-filter': 'tier', 'alcohol-filter': 'abv', 'origin-filter': 'origin', 'sort-select': 'sort', 'in-stock-checkbox': 'stock' };
   const S = { user: null, products: [], cart: JSON.parse(localStorage.getItem('velora_cart') || '[]'), promo: '', f: { ...DEF }, vsel: {}, delivery: 'standard' };
   const HERO_IMG = 'https://images.unsplash.com/photo-1795255484999-eb8b57e7eacb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
+  const CUT_CACHE = new Map();
 
-  const art = p => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#17130d"/><circle cx="100" cy="110" r="78" fill="#241d12"/><path d="M88 26h24v36c0 10 24 20 24 48v62a8 8 0 0 1-8 8H72a8 8 0 0 1-8-8v-62c0-28 24-38 24-48z" fill="${p.color}"/><rect x="70" y="112" width="60" height="46" rx="3" fill="#0d0b08" opacity=".6"/><rect x="70" y="112" width="60" height="46" rx="3" fill="none" stroke="#c9a24b" stroke-width="1.5"/><rect x="86" y="18" width="28" height="12" rx="2" fill="#c9a24b"/></svg>`);
+  const art = p => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="110" r="78" fill="#c9a24b" fill-opacity=".12"/><path d="M88 26h24v36c0 10 24 20 24 48v62a8 8 0 0 1-8 8H72a8 8 0 0 1-8-8v-62c0-28 24-38 24-48z" fill="${p.color}"/><rect x="70" y="112" width="60" height="46" rx="3" fill="#0d0b08" opacity=".6"/><rect x="70" y="112" width="60" height="46" rx="3" fill="none" stroke="#c9a24b" stroke-width="1.5"/><rect x="86" y="18" width="28" height="12" rx="2" fill="#c9a24b"/></svg>`);
   const alt = p => `${p.name} – ${p.sub.toLowerCase()}`;
   /* Uses p.img online link (or falls back to images/<product-name-slug>.jpg), then generated bottle art if unavailable. */
   const pslug = p => p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const pic = (p, size, extra = '') => `<img src="${esc(p.img || `images/${pslug(p)}.jpg`)}" data-fb="${art(p)}" alt="${esc(alt(p))}" width="${size}" height="${size}" referrerpolicy="no-referrer" ${extra}>`;
+  const pic = (p, size, extra = '') => {
+    const src = esc(p.img || `images/${pslug(p)}.jpg`);
+    return `<img src="${src}" data-fb="${art(p)}" alt="${esc(alt(p))}" width="${size}" height="${size}" referrerpolicy="no-referrer" data-cut="1" ${extra}>`;
+  };
   const prod = id => S.products.find(p => p.id === id), vari = (p, id) => p.variants.find(v => v.id === id);
   const stockOf = p => p.variants.reduce((a, v) => a + v.stock, 0), minPrice = p => Math.min(...p.variants.map(v => v.price));
   const badge = n => { const s = R.stockState(n); return `<span class="badge ${s}">${{ in: 'In Stock', low: 'Low Stock · ' + n + ' left', out: 'Out of Stock' }[s]}</span>`; };
   const date = t => new Date(t).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
   const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '');
   const statusTag = s => `<span class="status ${slug(s)}">${s === 'Paid/Processing' ? 'Paid / Processing' : s}</span>`;
+
+  /* Strips outer-edge studio backgrounds on CORS-enabled images without touching white labels inside products */
+  function stripEdgeBg(img) {
+    const src = img.getAttribute('src');
+    if (!src || src.startsWith('data:')) return;
+    if (CUT_CACHE.has(src)) {
+      const hit = CUT_CACHE.get(src);
+      delete img.dataset.cut;
+      if (hit === 'uncut') img.dataset.uncut = '1';
+      else if (hit) img.src = hit;
+      return;
+    }
+    if (CUT_CACHE.get(src) === 'pending') return;
+    CUT_CACHE.set(src, 'pending');
+    const markUncut = () => {
+      CUT_CACHE.set(src, 'uncut');
+      document.querySelectorAll('img[data-cut]').forEach(el => {
+        if (el.getAttribute('src') === src) { delete el.dataset.cut; el.dataset.uncut = '1'; }
+      });
+    };
+    const probe = new Image();
+    probe.crossOrigin = 'anonymous';
+    probe.referrerPolicy = 'no-referrer';
+    probe.onload = () => {
+      try {
+        const scale = Math.min(1, 500 / Math.max(probe.naturalWidth || 1, probe.naturalHeight || 1));
+        const w = Math.max(1, Math.round(probe.naturalWidth * scale));
+        const h = Math.max(1, Math.round(probe.naturalHeight * scale));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(probe, 0, 0, w, h);
+        const im = ctx.getImageData(0, 0, w, h), d = im.data;
+
+        const px = p => { const i = p * 4; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; };
+        const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+        const cTL = px(0), cTR = px(w - 1), cBL = px((h - 1) * w), cBR = px((h - 1) * w + w - 1);
+
+        // Already transparent PNG/WebP: keep untouched
+        if ([cTL, cTR, cBL, cBR].some(k => k[3] < 245)) {
+          CUT_CACHE.set(src, null);
+          document.querySelectorAll('img[data-cut]').forEach(el => {
+            if (el.getAttribute('src') === src) delete el.dataset.cut;
+          });
+          return;
+        }
+
+        // Sample top corners (bottom corners may have studio table/floor shadows)
+        const topAvg = [0, 1, 2].map(k => (cTL[k] + cTR[k]) / 2);
+        const topMin = Math.min(...topAvg), topMax = Math.max(...topAvg);
+        const topDiff = dist(cTL, cTR);
+        if (topDiff > 42 || (topMin + topMax) / 2 < 155) {
+          CUT_CACHE.set(src, null);
+          return;
+        }
+
+        const isPureWhite = topMin >= 235 && topMax - topMin <= 18;
+        const isGrayWall = !isPureWhite && topMin >= 180 && topMax - topMin <= 24;
+        const isBg = p => {
+          const i = p * 4;
+          if (d[i + 3] < 250) return false;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+          if (isPureWhite) return mn >= 234 && mx - mn <= 20;
+          if (isGrayWall) return (mx - mn <= 24 && mn >= 92) || Math.hypot(r - topAvg[0], g - topAvg[1], b - topAvg[2]) <= 42;
+          return Math.hypot(r - topAvg[0], g - topAvg[1], b - topAvg[2]) <= 36;
+        };
+
+        const vis = new Uint8Array(w * h), q = new Int32Array(w * h);
+        let head = 0, tail = 0;
+        const push = p => { if (!vis[p] && isBg(p)) { vis[p] = 1; q[tail++] = p; } };
+        for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+        for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+
+        while (head < tail) {
+          const p = q[head++], x = p % w, y = (p - x) / w;
+          d[p * 4 + 3] = 0;
+          if (x > 0) push(p - 1);
+          if (x + 1 < w) push(p + 1);
+          if (y > 0) push(p - w);
+          if (y + 1 < h) push(p + w);
+        }
+
+        // Soft 1px edge feathering to prevent crisp white/gray halos around bottles
+        for (let p = 0; p < w * h; p++) {
+          if (vis[p]) continue;
+          const x = p % w, y = (p - x) / w;
+          const adj = (x > 0 && vis[p - 1]) || (x + 1 < w && vis[p + 1]) || (y > 0 && vis[p - w]) || (y + 1 < h && vis[p + w]);
+          if (adj) {
+            const i = p * 4, lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+            if (lum > 180) d[i + 3] = Math.round(d[i + 3] * 0.45);
+          }
+        }
+
+        ctx.putImageData(im, 0, 0);
+        const out = c.toDataURL('image/png');
+        CUT_CACHE.set(src, out);
+        document.querySelectorAll('img[data-cut]').forEach(el => {
+          if (el.getAttribute('src') === src) { delete el.dataset.cut; el.src = out; }
+        });
+      } catch { markUncut(); }
+    };
+    probe.onerror = markUncut;
+    probe.src = src;
+  }
 
   function toast(msg, type = 'info') { const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg; $('#toast-region').append(t); setTimeout(() => t.remove(), 3500); }
   const saveCart = () => { localStorage.setItem('velora_cart', JSON.stringify(S.cart)); $('#badge').textContent = S.cart.reduce((a, c) => a + c.qty, 0); };
@@ -528,7 +643,7 @@ const Api = (() => {
   /* ---------- Orders ---------- */
   const orderRows = o => o.items.map(i => `<tr><td>${esc(i.title)}<br><span class="meta">${esc(i.variant)} · ${esc(i.sku)}</span></td><td class="num">${R.peso(i.unit)}</td><td class="num">${i.qty}</td><td class="num">${R.peso(i.unit * i.qty)}</td></tr>`).join('');
   function orderDetail(o, confirm) {
-    return `${confirm ? `<section class="ok"><h1>Thank you! Order placed 🎉</h1><p>Your order reference is <strong class="num">${o.id}</strong>. A confirmation will be sent to ${esc(o.customer.email)}.</p></section>` : `<p><a href="#/orders">← All orders</a></p><h1>Order <span class="num">${o.id}</span></h1>`}
+    return `${confirm ? `<section class="ok"><h1>Thank you! Order placed 🎉</h1><p>Your order reference is <strong class="num">${o.id}</strong></p></section>` : `<p><a href="#/orders">← All orders</a></p><h1>Order <span class="num">${o.id}</span></h1>`}
 
     <p>${statusTag(o.status)} <span class="meta">${date(o.createdAt)} · ${R.PAYMENTS[o.payment]}</span></p>
 
@@ -650,11 +765,17 @@ const Api = (() => {
     else if (f.id === 'log') submitAuth(f, false);
   });
   window.addEventListener('hashchange', route);
+  document.addEventListener('load', e => {
+    const i = e.target;
+    if (i.tagName === 'IMG' && i.dataset.cut) stripEdgeBg(i);
+  }, true);
   document.addEventListener('error', e => {
     const i = e.target;
     if (i.tagName === 'IMG' && i.dataset.fb) {
       const fb = i.dataset.fb;
       delete i.dataset.fb;
+      delete i.dataset.cut;
+      delete i.dataset.uncut;
       i.classList.add('is-fb');
       i.src = fb;
     }

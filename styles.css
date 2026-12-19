@@ -1004,8 +1004,28 @@ th:not(:first-child) {
 .line img {
   aspect-ratio: 1 / 1;
   object-fit: contain;
+  padding: .75rem;
+}
+
+/* Light mode: crisp pure white backdrop behind transparent cutouts */
+[data-theme="light"] .thumb img,
+[data-theme="light"] .detail > img,
+[data-theme="light"] .line img {
   background: #fff;
-  padding: .5rem;
+}
+
+/* Dark mode: dark charcoal backdrop behind transparent cutouts */
+[data-theme="dark"] .thumb img,
+[data-theme="dark"] .detail > img,
+[data-theme="dark"] .line img {
+  background: #1c1c1e;
+}
+
+/* Fallback keying only when a remote host blocks CORS extraction in Dark Mode */
+[data-theme="dark"] .thumb img[data-uncut="1"],
+[data-theme="dark"] .detail > img[data-uncut="1"],
+[data-theme="dark"] .line img[data-uncut="1"] {
+  filter: url(#vel-key-dark);
 }
 
 .thumb img {
@@ -1017,12 +1037,13 @@ th:not(:first-child) {
   padding: .25rem;
 }
 
+/* Generated bottle art (used when a photo is missing) */
 .thumb img.is-fb,
 .detail > img.is-fb,
 .line img.is-fb {
   object-fit: cover;
-  background: var(--panel2);
   padding: 0;
+  filter: none;
 }
 
 .header-actions {
