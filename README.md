@@ -1,6 +1,4 @@
-================================================================================
 VELORA — CRAFT & RESERVE BEVERAGES PHILIPPINES
-================================================================================
 
 Velora is a front-end e-commerce web application for browsing and ordering
 Filipino-made and international alcoholic and non-alcoholic beverages. All
